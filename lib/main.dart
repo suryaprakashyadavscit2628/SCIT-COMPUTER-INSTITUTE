@@ -10,7 +10,6 @@ const Color navy = Color(0xFF071426);
 const Color navy2 = Color(0xFF102744);
 const Color gold = Color(0xFFFFC857);
 const Color gold2 = Color(0xFFFFE3A0);
-const Color white = Color(0xFFF5F7FC);
 
 class SCITApp extends StatelessWidget {
   const SCITApp({super.key});
@@ -146,9 +145,7 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: PremiumBackground(
-        child: SafeArea(
-          child: pages[selectedIndex],
-        ),
+        child: SafeArea(child: pages[selectedIndex]),
       ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
@@ -190,7 +187,7 @@ class PremiumBackground extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xFF071426), Color(0xFF102947), Color(0xFF071426)],
+              colors: [Color(0xFF050D1B), Color(0xFF102947), Color(0xFF071426)],
             ),
           ),
         ),
@@ -204,6 +201,11 @@ class PremiumBackground extends StatelessWidget {
           left: -110,
           child: glowCircle(240, Colors.blue.withOpacity(.12)),
         ),
+        Positioned(
+          top: 300,
+          right: -130,
+          child: glowCircle(220, Colors.purple.withOpacity(.08)),
+        ),
         child,
       ],
     );
@@ -215,7 +217,9 @@ class PremiumBackground extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        boxShadow: [BoxShadow(color: color, blurRadius: 90, spreadRadius: 35)],
+        boxShadow: [
+          BoxShadow(color: color, blurRadius: 90, spreadRadius: 35),
+        ],
       ),
     );
   }
@@ -244,16 +248,54 @@ class GlassCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white.withOpacity(.065),
             borderRadius: BorderRadius.circular(radius),
-            border: Border.all(color: Colors.white.withOpacity(.13)),
+            border: Border.all(color: Colors.white.withOpacity(.15)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(.18),
+                color: Colors.black.withOpacity(.22),
                 blurRadius: 18,
                 offset: const Offset(0, 8),
               ),
             ],
           ),
           child: child,
+        ),
+      ),
+    );
+  }
+}
+
+class SCITLogo extends StatelessWidget {
+  final double size;
+  const SCITLogo({super.key, this.size = 60});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: gold, width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: gold.withOpacity(.28),
+            blurRadius: 18,
+            spreadRadius: 1,
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(11),
+        child: Image.asset(
+          'assets/scit_logo.png',
+          fit: BoxFit.contain,
+          errorBuilder: (context, error, stackTrace) {
+            return const Center(
+              child: Icon(Icons.image_not_supported, color: navy),
+            );
+          },
         ),
       ),
     );
@@ -270,32 +312,29 @@ class HomePage extends StatelessWidget {
       children: [
         Row(
           children: [
-            Container(
-              height: 52,
-              width: 52,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(colors: [gold2, gold]),
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(color: gold.withOpacity(.3), blurRadius: 18),
-                ],
-              ),
-              child: const Center(
-                child: Text('S', style: TextStyle(
-                  color: navy, fontSize: 32, fontWeight: FontWeight.w900,
-                )),
-              ),
-            ),
+            const SCITLogo(size: 58),
             const SizedBox(width: 12),
             const Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('SCIT COMPUTER INSTITUTE',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, letterSpacing: .5)),
-                  SizedBox(height: 4),
-                  Text('LEARN • PRACTICE • GROW',
-                    style: TextStyle(color: gold, fontSize: 9, letterSpacing: 2)),
+                  Text(
+                    'SCIT COMPUTER INSTITUTE',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: .3,
+                    ),
+                  ),
+                  SizedBox(height: 5),
+                  Text(
+                    'LEARN • PRACTICE • GROW',
+                    style: TextStyle(
+                      color: gold,
+                      fontSize: 9,
+                      letterSpacing: 1.7,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -308,71 +347,114 @@ class HomePage extends StatelessWidget {
         const SizedBox(height: 25),
         GlassCard(
           padding: const EdgeInsets.all(22),
+          radius: 26,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('WELCOME TO SCIT',
-                style: TextStyle(color: gold, letterSpacing: 2, fontSize: 11, fontWeight: FontWeight.bold)),
+              const Text(
+                'WELCOME TO SCIT',
+                style: TextStyle(
+                  color: gold,
+                  letterSpacing: 2,
+                  fontSize: 11,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const SizedBox(height: 12),
-              const Text('Build Your\nDigital Future.',
-                style: TextStyle(fontSize: 30, height: 1.2, fontWeight: FontWeight.w900)),
+              const Text(
+                'Build Your\nDigital Future.',
+                style: TextStyle(
+                  fontSize: 30,
+                  height: 1.2,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
               const SizedBox(height: 12),
-              const Text('Learn computer skills with practical training and smart learning.',
-                style: TextStyle(color: Colors.white70, height: 1.5)),
+              const Text(
+                'Learn computer skills with practical training and smart learning.',
+                style: TextStyle(color: Colors.white70, height: 1.5),
+              ),
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(colors: [gold2, gold]),
                   borderRadius: BorderRadius.circular(14),
-                  boxShadow: [BoxShadow(color: gold.withOpacity(.25), blurRadius: 15)],
+                  boxShadow: [
+                    BoxShadow(color: gold.withOpacity(.25), blurRadius: 15),
+                  ],
                 ),
-                child: const Text('START LEARNING  →',
-                  style: TextStyle(color: navy, fontWeight: FontWeight.w900, letterSpacing: 1)),
+                child: const Text(
+                  'START LEARNING  →',
+                  style: TextStyle(
+                    color: navy,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1,
+                  ),
+                ),
               ),
             ],
           ),
         ),
         const SizedBox(height: 25),
-        const SectionTitle(title: 'Explore SCIT', subtitle: 'Your learning dashboard'),
+        const SectionTitle(
+          title: 'Explore SCIT',
+          subtitle: 'Your learning dashboard',
+        ),
         const SizedBox(height: 14),
         Row(
           children: [
             Expanded(child: statCard(Icons.school, '08', 'Courses')),
-            const SizedBox(width: 12),
+            const SizedBox(width: 10),
             Expanded(child: statCard(Icons.quiz, '04', 'O Level Modules')),
-            const SizedBox(width: 12),
+            const SizedBox(width: 10),
             Expanded(child: statCard(Icons.menu_book, 'PDF', 'Notes')),
           ],
         ),
         const SizedBox(height: 27),
-        const SectionTitle(title: 'Popular Courses', subtitle: 'Choose your learning path'),
+        const SectionTitle(
+          title: 'Popular Courses',
+          subtitle: 'Choose your learning path',
+        ),
         const SizedBox(height: 14),
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: 4,
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 1.35,
+            crossAxisCount: 2,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            childAspectRatio: 1.35,
           ),
           itemBuilder: (context, index) => CourseTile(course: courses[index]),
         ),
         const SizedBox(height: 26),
-        const SectionTitle(title: 'O Level Online Test', subtitle: 'Practice your knowledge'),
+        const SectionTitle(
+          title: 'O Level Online Test',
+          subtitle: 'Practice your knowledge',
+        ),
         const SizedBox(height: 14),
-        ...['M1', 'M2', 'M3', 'M4'].map((module) => Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: TestTile(module: module),
-        )),
+        ...['M1', 'M2', 'M3', 'M4'].map(
+          (module) => Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: TestTile(module: module),
+          ),
+        ),
         const SizedBox(height: 22),
         GlassCard(
           child: const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('SCIT COMPUTER INSTITUTE', style: TextStyle(color: gold, fontWeight: FontWeight.bold)),
+              Text(
+                'SCIT COMPUTER INSTITUTE',
+                style: TextStyle(color: gold, fontWeight: FontWeight.bold),
+              ),
               SizedBox(height: 9),
-              Text('Babuganj, Near Bank of Baroda,\nPhulpur, Prayagraj',
-                style: TextStyle(color: Colors.white70, height: 1.5)),
+              Text(
+                'Babuganj, Near Bank of Baroda,\nPhulpur, Prayagraj',
+                style: TextStyle(color: Colors.white70, height: 1.5),
+              ),
               SizedBox(height: 8),
               Text('Call: 8400882989', style: TextStyle(fontWeight: FontWeight.bold)),
               Text('www.scitcomputer.in', style: TextStyle(color: gold)),
@@ -385,15 +467,21 @@ class HomePage extends StatelessWidget {
 
   Widget statCard(IconData icon, String number, String label) {
     return GlassCard(
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 6),
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 5),
       child: Column(
         children: [
           Icon(icon, color: gold, size: 22),
           const SizedBox(height: 8),
-          Text(number, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 19)),
+          Text(
+            number,
+            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 19),
+          ),
           const SizedBox(height: 3),
-          Text(label, textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white60, fontSize: 9)),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.white60, fontSize: 9),
+          ),
         ],
       ),
     );
@@ -403,16 +491,27 @@ class HomePage extends StatelessWidget {
 class SectionTitle extends StatelessWidget {
   final String title;
   final String subtitle;
-  const SectionTitle({super.key, required this.title, required this.subtitle});
+
+  const SectionTitle({
+    super.key,
+    required this.title,
+    required this.subtitle,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
+        Text(
+          title,
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
+        ),
         const SizedBox(height: 4),
-        Text(subtitle, style: const TextStyle(color: Colors.white54, fontSize: 11)),
+        Text(
+          subtitle,
+          style: const TextStyle(color: Colors.white54, fontSize: 11),
+        ),
       ],
     );
   }
@@ -432,10 +531,17 @@ class CourseTile extends StatelessWidget {
         children: [
           Icon(course.icon, color: gold, size: 26),
           const SizedBox(height: 10),
-          Text(course.name, maxLines: 1, overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+          Text(
+            course.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+          ),
           const SizedBox(height: 4),
-          Text(course.duration, style: const TextStyle(color: Colors.white54, fontSize: 10)),
+          Text(
+            course.duration,
+            style: const TextStyle(color: Colors.white54, fontSize: 10),
+          ),
         ],
       ),
     );
@@ -450,41 +556,64 @@ class CoursesPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(18),
       children: [
-        const Text('Our Courses', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
+        const Text(
+          'Our Courses',
+          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
+        ),
         const SizedBox(height: 6),
-        const Text('Choose the right course for your future.', style: TextStyle(color: Colors.white60)),
+        const Text(
+          'Choose the right course for your future.',
+          style: TextStyle(color: Colors.white60),
+        ),
         const SizedBox(height: 22),
-        ...courses.map((course) => Padding(
-          padding: const EdgeInsets.only(bottom: 13),
-          child: GlassCard(
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(13),
-                  decoration: BoxDecoration(
-                    color: gold.withOpacity(.12),
-                    borderRadius: BorderRadius.circular(15),
+        ...courses.map(
+          (course) => Padding(
+            padding: const EdgeInsets.only(bottom: 13),
+            child: GlassCard(
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(13),
+                    decoration: BoxDecoration(
+                      color: gold.withOpacity(.12),
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: Icon(course.icon, color: gold, size: 28),
                   ),
-                  child: Icon(course.icon, color: gold, size: 28),
-                ),
-                const SizedBox(width: 15),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(course.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      const SizedBox(height: 5),
-                      Text(course.subtitle, style: const TextStyle(color: Colors.white60, fontSize: 11)),
-                      const SizedBox(height: 5),
-                      Text(course.duration, style: const TextStyle(color: gold, fontSize: 11)),
-                    ],
+                  const SizedBox(width: 15),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          course.name,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          course.subtitle,
+                          style: const TextStyle(
+                            color: Colors.white60,
+                            fontSize: 11,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          course.duration,
+                          style: const TextStyle(color: gold, fontSize: 11),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const Icon(Icons.arrow_forward_ios, size: 15, color: gold),
-              ],
+                  const Icon(Icons.arrow_forward_ios, size: 15, color: gold),
+                ],
+              ),
             ),
           ),
-        )),
+        ),
       ],
     );
   }
@@ -498,14 +627,22 @@ class TestsPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(18),
       children: [
-        const Text('Online Tests', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
+        const Text(
+          'Online Tests',
+          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
+        ),
         const SizedBox(height: 6),
-        const Text('Test your knowledge and improve your skills.', style: TextStyle(color: Colors.white60)),
+        const Text(
+          'Test your knowledge and improve your skills.',
+          style: TextStyle(color: Colors.white60),
+        ),
         const SizedBox(height: 24),
-        ...['M1', 'M2', 'M3', 'M4', 'Overall'].map((module) => Padding(
-          padding: const EdgeInsets.only(bottom: 13),
-          child: TestTile(module: module),
-        )),
+        ...['M1', 'M2', 'M3', 'M4', 'Overall'].map(
+          (module) => Padding(
+            padding: const EdgeInsets.only(bottom: 13),
+            child: TestTile(module: module),
+          ),
+        ),
       ],
     );
   }
@@ -517,11 +654,16 @@ class TestTile extends StatelessWidget {
 
   String get moduleName {
     switch (module) {
-      case 'M1': return 'IT Tools & Network Basics';
-      case 'M2': return 'Web Designing & Publishing';
-      case 'M3': return 'Python Programming';
-      case 'M4': return 'IoT & its Applications';
-      default: return 'Complete O Level Practice';
+      case 'M1':
+        return 'IT Tools & Network Basics';
+      case 'M2':
+        return 'Web Designing & Publishing';
+      case 'M3':
+        return 'Python Programming';
+      case 'M4':
+        return 'IoT & its Applications';
+      default:
+        return 'Complete O Level Practice';
     }
   }
 
@@ -531,31 +673,55 @@ class TestTile extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            height: 48, width: 48,
+            height: 48,
+            width: 48,
             decoration: BoxDecoration(
               gradient: const LinearGradient(colors: [gold2, gold]),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Center(child: Text(module,
-              style: const TextStyle(color: navy, fontWeight: FontWeight.w900))),
+            child: Center(
+              child: Text(
+                module,
+                style: const TextStyle(
+                  color: navy,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
           ),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(moduleName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                Text(
+                  moduleName,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                  ),
+                ),
                 const SizedBox(height: 5),
-                const Text('Practice Quiz • MCQ', style: TextStyle(color: Colors.white54, fontSize: 10)),
+                const Text(
+                  'Practice Quiz • MCQ',
+                  style: TextStyle(color: Colors.white54, fontSize: 10),
+                ),
               ],
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.play_circle_fill, color: gold, size: 32),
+            icon: const Icon(
+              Icons.play_circle_fill,
+              color: gold,
+              size: 32,
+            ),
             onPressed: () {
-              Navigator.push(context, MaterialPageRoute(
-                builder: (_) => QuizScreen(module: module),
-              ));
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => QuizScreen(module: module),
+                ),
+              );
             },
           ),
         ],
@@ -572,20 +738,31 @@ class NotesPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(18),
       children: [
-        const Text('Study Notes', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
+        const Text(
+          'Study Notes',
+          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
+        ),
         const SizedBox(height: 8),
-        const Text('Learning resources for SCIT students.', style: TextStyle(color: Colors.white60)),
+        const Text(
+          'Learning resources for SCIT students.',
+          style: TextStyle(color: Colors.white60),
+        ),
         const SizedBox(height: 24),
         GlassCard(
           child: Column(
             children: [
               const Icon(Icons.picture_as_pdf, color: gold, size: 48),
               const SizedBox(height: 12),
-              const Text('PDF Notes Coming Soon',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
+              const Text(
+                'PDF Notes Coming Soon',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+              ),
               const SizedBox(height: 8),
-              const Text('Chapter-wise notes and study material will be available here.',
-                textAlign: TextAlign.center, style: TextStyle(color: Colors.white60)),
+              const Text(
+                'Chapter-wise notes and study material will be available here.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.white60),
+              ),
             ],
           ),
         ),
@@ -668,8 +845,10 @@ class _QuizScreenState extends State<QuizScreen> {
               onPressed: () => Navigator.pop(context),
               icon: const Icon(Icons.arrow_back, color: gold),
             ),
-            const Text('SCIT ONLINE TEST',
-              style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+            const Text(
+              'SCIT ONLINE TEST',
+              style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1),
+            ),
           ],
         ),
         const SizedBox(height: 20),
@@ -677,8 +856,13 @@ class _QuizScreenState extends State<QuizScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('${widget.module} • Question ${current + 1}/${questions.length}',
-                style: const TextStyle(color: gold, fontWeight: FontWeight.bold)),
+              Text(
+                '${widget.module} • Question ${current + 1}/${questions.length}',
+                style: const TextStyle(
+                  color: gold,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const SizedBox(height: 12),
               LinearProgressIndicator(
                 value: (current + 1) / questions.length,
@@ -691,8 +875,14 @@ class _QuizScreenState extends State<QuizScreen> {
         const SizedBox(height: 25),
         GlassCard(
           padding: const EdgeInsets.all(22),
-          child: Text(q['q'],
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, height: 1.5)),
+          child: Text(
+            q['q'],
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              height: 1.5,
+            ),
+          ),
         ),
         const SizedBox(height: 20),
         ...(q['o'] as List<String>).asMap().entries.map((entry) {
@@ -727,8 +917,13 @@ class _QuizScreenState extends State<QuizScreen> {
                   CircleAvatar(
                     radius: 14,
                     backgroundColor: gold.withOpacity(.18),
-                    child: Text(String.fromCharCode(65 + index),
-                      style: const TextStyle(color: gold, fontWeight: FontWeight.bold)),
+                    child: Text(
+                      String.fromCharCode(65 + index),
+                      style: const TextStyle(
+                        color: gold,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(child: Text(option)),
@@ -748,14 +943,20 @@ class _QuizScreenState extends State<QuizScreen> {
               foregroundColor: navy,
               padding: const EdgeInsets.all(16),
             ),
-            child: Text(current == questions.length - 1 ? 'FINISH TEST' : 'NEXT QUESTION'),
+            child: Text(
+              current == questions.length - 1
+                  ? 'FINISH TEST'
+                  : 'NEXT QUESTION',
+            ),
           ),
       ],
     );
   }
 
   Widget resultView() {
-    final percentage = questions.isEmpty ? 0 : (score / questions.length * 100).round();
+    final percentage = questions.isEmpty
+        ? 0
+        : (score / questions.length * 100).round();
 
     return Center(
       child: Padding(
@@ -766,14 +967,24 @@ class _QuizScreenState extends State<QuizScreen> {
             children: [
               const Icon(Icons.emoji_events, color: gold, size: 70),
               const SizedBox(height: 16),
-              const Text('TEST COMPLETED',
-                style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900)),
+              const Text(
+                'TEST COMPLETED',
+                style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900),
+              ),
               const SizedBox(height: 20),
-              Text('$score / ${questions.length}',
-                style: const TextStyle(fontSize: 38, color: gold, fontWeight: FontWeight.w900)),
+              Text(
+                '$score / ${questions.length}',
+                style: const TextStyle(
+                  fontSize: 38,
+                  color: gold,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
               const SizedBox(height: 8),
-              Text('Your Score: $percentage%',
-                style: const TextStyle(color: Colors.white70)),
+              Text(
+                'Your Score: $percentage%',
+                style: const TextStyle(color: Colors.white70),
+              ),
               const SizedBox(height: 25),
               ElevatedButton(
                 onPressed: () => Navigator.pop(context),
