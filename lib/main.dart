@@ -1,6 +1,7 @@
 
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'm1_questions.dart';
 
 void main() {
   runApp(const SCITApp());
@@ -53,28 +54,17 @@ const List<Course> courses = [
   Course('Python', 'Programming Language', Icons.code, '3 Months'),
 ];
 
+// M2, M3 और M4 के प्रश्न
 const Map<String, List<Map<String, dynamic>>> questionBank = {
-  'M1': [
-    {
-      'q': 'What is the full form of CPU?',
-      'o': ['Central Processing Unit', 'Computer Personal Unit', 'Central Program Unit', 'Control Processing Unit'],
-      'a': 0,
-    },
-    {
-      'q': 'Which device is used to print documents?',
-      'o': ['Monitor', 'Printer', 'Keyboard', 'Mouse'],
-      'a': 1,
-    },
-    {
-      'q': 'Which one is an operating system?',
-      'o': ['MS Word', 'Windows', 'Google', 'HTML'],
-      'a': 1,
-    },
-  ],
   'M2': [
     {
       'q': 'What does HTML stand for?',
-      'o': ['Hyper Text Markup Language', 'High Text Machine Language', 'Hyper Tool Markup Language', 'Home Text Markup Language'],
+      'o': [
+        'Hyper Text Markup Language',
+        'High Text Machine Language',
+        'Hyper Tool Markup Language',
+        'Home Text Markup Language'
+      ],
       'a': 0,
     },
     {
@@ -108,7 +98,12 @@ const Map<String, List<Map<String, dynamic>>> questionBank = {
   'M4': [
     {
       'q': 'What is the full form of IoT?',
-      'o': ['Internet of Things', 'Input of Technology', 'Information of Tools', 'Internet of Technology'],
+      'o': [
+        'Internet of Things',
+        'Input of Technology',
+        'Information of Tools',
+        'Internet of Technology'
+      ],
       'a': 0,
     },
     {
@@ -163,10 +158,22 @@ class _MainScreenState extends State<MainScreen> {
           selectedFontSize: 11,
           unselectedFontSize: 10,
           items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.home_rounded), label: 'Home'),
-            BottomNavigationBarItem(icon: Icon(Icons.school_rounded), label: 'Courses'),
-            BottomNavigationBarItem(icon: Icon(Icons.quiz_rounded), label: 'Tests'),
-            BottomNavigationBarItem(icon: Icon(Icons.picture_as_pdf_rounded), label: 'Notes'),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home_rounded),
+              label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.school_rounded),
+              label: 'Courses',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.quiz_rounded),
+              label: 'Tests',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.picture_as_pdf_rounded),
+              label: 'Notes',
+            ),
           ],
         ),
       ),
@@ -176,6 +183,7 @@ class _MainScreenState extends State<MainScreen> {
 
 class PremiumBackground extends StatelessWidget {
   final Widget child;
+
   const PremiumBackground({super.key, required this.child});
 
   @override
@@ -187,7 +195,11 @@ class PremiumBackground extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xFF050D1B), Color(0xFF102947), Color(0xFF071426)],
+              colors: [
+                Color(0xFF050D1B),
+                Color(0xFF102947),
+                Color(0xFF071426),
+              ],
             ),
           ),
         ),
@@ -218,7 +230,11 @@ class PremiumBackground extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         boxShadow: [
-          BoxShadow(color: color, blurRadius: 90, spreadRadius: 35),
+          BoxShadow(
+            color: color,
+            blurRadius: 90,
+            spreadRadius: 35,
+          ),
         ],
       ),
     );
@@ -266,6 +282,7 @@ class GlassCard extends StatelessWidget {
 
 class SCITLogo extends StatelessWidget {
   final double size;
+
   const SCITLogo({super.key, this.size = 60});
 
   @override
@@ -376,12 +393,20 @@ class HomePage extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(colors: [gold2, gold]),
+                  gradient: const LinearGradient(
+                    colors: [gold2, gold],
+                  ),
                   borderRadius: BorderRadius.circular(14),
                   boxShadow: [
-                    BoxShadow(color: gold.withOpacity(.25), blurRadius: 15),
+                    BoxShadow(
+                      color: gold.withOpacity(.25),
+                      blurRadius: 15,
+                    ),
                   ],
                 ),
                 child: const Text(
@@ -427,7 +452,8 @@ class HomePage extends StatelessWidget {
             crossAxisSpacing: 12,
             childAspectRatio: 1.35,
           ),
-          itemBuilder: (context, index) => CourseTile(course: courses[index]),
+          itemBuilder: (context, index) =>
+              CourseTile(course: courses[index]),
         ),
         const SizedBox(height: 26),
         const SectionTitle(
@@ -448,7 +474,10 @@ class HomePage extends StatelessWidget {
             children: [
               Text(
                 'SCIT COMPUTER INSTITUTE',
-                style: TextStyle(color: gold, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  color: gold,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               SizedBox(height: 9),
               Text(
@@ -456,8 +485,14 @@ class HomePage extends StatelessWidget {
                 style: TextStyle(color: Colors.white70, height: 1.5),
               ),
               SizedBox(height: 8),
-              Text('Call: 8400882989', style: TextStyle(fontWeight: FontWeight.bold)),
-              Text('www.scitcomputer.in', style: TextStyle(color: gold)),
+              Text(
+                'Call: 8400882989',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              Text(
+                'www.scitcomputer.in',
+                style: TextStyle(color: gold),
+              ),
             ],
           ),
         ),
@@ -474,13 +509,19 @@ class HomePage extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             number,
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 19),
+            style: const TextStyle(
+              fontWeight: FontWeight.w900,
+              fontSize: 19,
+            ),
           ),
           const SizedBox(height: 3),
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white60, fontSize: 9),
+            style: const TextStyle(
+              color: Colors.white60,
+              fontSize: 9,
+            ),
           ),
         ],
       ),
@@ -505,12 +546,18 @@ class SectionTitle extends StatelessWidget {
       children: [
         Text(
           title,
-          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
+          style: const TextStyle(
+            fontSize: 19,
+            fontWeight: FontWeight.w900,
+          ),
         ),
         const SizedBox(height: 4),
         Text(
           subtitle,
-          style: const TextStyle(color: Colors.white54, fontSize: 11),
+          style: const TextStyle(
+            color: Colors.white54,
+            fontSize: 11,
+          ),
         ),
       ],
     );
@@ -519,6 +566,7 @@ class SectionTitle extends StatelessWidget {
 
 class CourseTile extends StatelessWidget {
   final Course course;
+
   const CourseTile({super.key, required this.course});
 
   @override
@@ -535,12 +583,18 @@ class CourseTile extends StatelessWidget {
             course.name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 13,
+            ),
           ),
           const SizedBox(height: 4),
           Text(
             course.duration,
-            style: const TextStyle(color: Colors.white54, fontSize: 10),
+            style: const TextStyle(
+              color: Colors.white54,
+              fontSize: 10,
+            ),
           ),
         ],
       ),
@@ -558,7 +612,10 @@ class CoursesPage extends StatelessWidget {
       children: [
         const Text(
           'Our Courses',
-          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
+          style: TextStyle(
+            fontSize: 28,
+            fontWeight: FontWeight.w900,
+          ),
         ),
         const SizedBox(height: 6),
         const Text(
@@ -603,12 +660,19 @@ class CoursesPage extends StatelessWidget {
                         const SizedBox(height: 5),
                         Text(
                           course.duration,
-                          style: const TextStyle(color: gold, fontSize: 11),
+                          style: const TextStyle(
+                            color: gold,
+                            fontSize: 11,
+                          ),
                         ),
                       ],
                     ),
                   ),
-                  const Icon(Icons.arrow_forward_ios, size: 15, color: gold),
+                  const Icon(
+                    Icons.arrow_forward_ios,
+                    size: 15,
+                    color: gold,
+                  ),
                 ],
               ),
             ),
@@ -629,7 +693,10 @@ class TestsPage extends StatelessWidget {
       children: [
         const Text(
           'Online Tests',
-          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
+          style: TextStyle(
+            fontSize: 28,
+            fontWeight: FontWeight.w900,
+          ),
         ),
         const SizedBox(height: 6),
         const Text(
@@ -650,354 +717,10 @@ class TestsPage extends StatelessWidget {
 
 class TestTile extends StatelessWidget {
   final String module;
+
   const TestTile({super.key, required this.module});
 
   String get moduleName {
     switch (module) {
       case 'M1':
-        return 'IT Tools & Network Basics';
-      case 'M2':
-        return 'Web Designing & Publishing';
-      case 'M3':
-        return 'Python Programming';
-      case 'M4':
-        return 'IoT & its Applications';
-      default:
-        return 'Complete O Level Practice';
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return GlassCard(
-      child: Row(
-        children: [
-          Container(
-            height: 48,
-            width: 48,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [gold2, gold]),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Center(
-              child: Text(
-                module,
-                style: const TextStyle(
-                  color: navy,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  moduleName,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                  ),
-                ),
-                const SizedBox(height: 5),
-                const Text(
-                  'Practice Quiz • MCQ',
-                  style: TextStyle(color: Colors.white54, fontSize: 10),
-                ),
-              ],
-            ),
-          ),
-          IconButton(
-            icon: const Icon(
-              Icons.play_circle_fill,
-              color: gold,
-              size: 32,
-            ),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => QuizScreen(module: module),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class NotesPage extends StatelessWidget {
-  const NotesPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(18),
-      children: [
-        const Text(
-          'Study Notes',
-          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
-        ),
-        const SizedBox(height: 8),
-        const Text(
-          'Learning resources for SCIT students.',
-          style: TextStyle(color: Colors.white60),
-        ),
-        const SizedBox(height: 24),
-        GlassCard(
-          child: Column(
-            children: [
-              const Icon(Icons.picture_as_pdf, color: gold, size: 48),
-              const SizedBox(height: 12),
-              const Text(
-                'PDF Notes Coming Soon',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                'Chapter-wise notes and study material will be available here.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white60),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class QuizScreen extends StatefulWidget {
-  final String module;
-  const QuizScreen({super.key, required this.module});
-
-  @override
-  State<QuizScreen> createState() => _QuizScreenState();
-}
-
-class _QuizScreenState extends State<QuizScreen> {
-  late List<Map<String, dynamic>> questions;
-  int current = 0;
-  int score = 0;
-  int? selected;
-  bool finished = false;
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.module == 'Overall') {
-      questions = questionBank.values.expand((e) => e).toList();
-    } else {
-      questions = List<Map<String, dynamic>>.from(
-        questionBank[widget.module] ?? [],
-      );
-    }
-    questions.shuffle();
-  }
-
-  void answer(int index) {
-    if (selected != null) return;
-    setState(() {
-      selected = index;
-      if (index == questions[current]['a']) score++;
-    });
-  }
-
-  void next() {
-    setState(() {
-      if (current < questions.length - 1) {
-        current++;
-        selected = null;
-      } else {
-        finished = true;
-      }
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: PremiumBackground(
-        child: SafeArea(
-          child: finished ? resultView() : quizView(),
-        ),
-      ),
-    );
-  }
-
-  Widget quizView() {
-    if (questions.isEmpty) {
-      return const Center(child: Text('No questions available'));
-    }
-
-    final q = questions[current];
-
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        Row(
-          children: [
-            IconButton(
-              onPressed: () => Navigator.pop(context),
-              icon: const Icon(Icons.arrow_back, color: gold),
-            ),
-            const Text(
-              'SCIT ONLINE TEST',
-              style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1),
-            ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        GlassCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${widget.module} • Question ${current + 1}/${questions.length}',
-                style: const TextStyle(
-                  color: gold,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 12),
-              LinearProgressIndicator(
-                value: (current + 1) / questions.length,
-                backgroundColor: Colors.white12,
-                color: gold,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 25),
-        GlassCard(
-          padding: const EdgeInsets.all(22),
-          child: Text(
-            q['q'],
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              height: 1.5,
-            ),
-          ),
-        ),
-        const SizedBox(height: 20),
-        ...(q['o'] as List<String>).asMap().entries.map((entry) {
-          final index = entry.key;
-          final option = entry.value;
-          final isSelected = selected == index;
-          final isCorrect = index == q['a'];
-
-          Color bg = Colors.white.withOpacity(.06);
-          Color border = Colors.white24;
-
-          if (selected != null && isCorrect) {
-            bg = Colors.green.withOpacity(.2);
-            border = Colors.green;
-          } else if (isSelected) {
-            bg = Colors.red.withOpacity(.2);
-            border = Colors.redAccent;
-          }
-
-          return GestureDetector(
-            onTap: () => answer(index),
-            child: Container(
-              margin: const EdgeInsets.only(bottom: 12),
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: bg,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: border),
-              ),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    radius: 14,
-                    backgroundColor: gold.withOpacity(.18),
-                    child: Text(
-                      String.fromCharCode(65 + index),
-                      style: const TextStyle(
-                        color: gold,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(child: Text(option)),
-                  if (selected != null && isCorrect)
-                    const Icon(Icons.check_circle, color: Colors.green),
-                ],
-              ),
-            ),
-          );
-        }),
-        const SizedBox(height: 15),
-        if (selected != null)
-          ElevatedButton(
-            onPressed: next,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: gold,
-              foregroundColor: navy,
-              padding: const EdgeInsets.all(16),
-            ),
-            child: Text(
-              current == questions.length - 1
-                  ? 'FINISH TEST'
-                  : 'NEXT QUESTION',
-            ),
-          ),
-      ],
-    );
-  }
-
-  Widget resultView() {
-    final percentage = questions.isEmpty
-        ? 0
-        : (score / questions.length * 100).round();
-
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: GlassCard(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.emoji_events, color: gold, size: 70),
-              const SizedBox(height: 16),
-              const Text(
-                'TEST COMPLETED',
-                style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900),
-              ),
-              const SizedBox(height: 20),
-              Text(
-                '$score / ${questions.length}',
-                style: const TextStyle(
-                  fontSize: 38,
-                  color: gold,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Your Score: $percentage%',
-                style: const TextStyle(color: Colors.white70),
-              ),
-              const SizedBox(height: 25),
-              ElevatedButton(
-                onPressed: () => Navigator.pop(context),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: gold,
-                  foregroundColor: navy,
-                ),
-                child: const Text('BACK TO HOME'),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+        r
